@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Amin Chemakh — Développeur Full-Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        :root {
+            --noir: #0D0D0D;
+            --noir-doux: #1A1A1A;
+            --gris-charbon: #2C2C2C;
+            --gris-moyen: #666666;
+            --gris-clair: #B8B8B8;
+            --blanc-casse: #F5F5F0;
+            --accent-or: #D4AF37;
+            --accent-bronze: #CD7F32;
+            --accent-emeraude: #50C878;
+            
+            --font-titre: 'Crimson Pro', serif;
+            --font-corps: 'Work Sans', sans-serif;
+            --font-code: 'IBM Plex Mono', monospace;
+            
+            --transition-douce: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-elegante: cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::selection {
+            background: var(--accent-or);
+            color: var(--noir);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-corps);
+            background: var(--blanc-casse);
+            color: var(--noir);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* === NAVIGATION === */
+        .navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(245, 245, 240, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+            padding: 1.5rem 0;
+            opacity: 0;
+            transform: translateY(-100%);
+            animation: slideNavDown 0.8s var(--transition-elegante) 0.5s forwards;
+        }
+
+        @keyframes slideNavDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-titre);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--noir);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-or);
+            transition: width 0.4s var(--transition-elegante);
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gris-moyen);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--accent-or);
+            transform: translateX(-50%);
+            transition: width 0.3s var(--transition-elegante);
+        }
+
+        .nav-menu a:hover {
+            color: var(--noir);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .lang-switch {
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            padding: 0.6rem 1.2rem;
+            background: transparent;
+            border: 1px solid var(--gris-moyen);
+            color: var(--gris-moyen);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            border-color: var(--accent-or);
+            color: var(--accent-or);
+        }
+
+        /* Menu Mobile */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--noir);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(80, 200, 120, 0.04) 0%, transparent 50%),
+                var(--blanc-casse);
+        }
+
+        .hero-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-elegante) 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-label {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--accent-or);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-family: var(--font-titre);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent-or);
+            font-style: italic;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--gris-moyen);
+            margin-bottom: 3rem;
+            max-width: 620px;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-number {
+            font-family: var(--font-titre);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-or);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gris-moyen);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: var(--font-corps);
+            padding: 1.1rem 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: all 0.4s var(--transition-elegante);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--noir);
+            color: var(--blanc-casse);
+            border: 2px solid var(--noir);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-or);
+            transition: left 0.5s var(--transition-elegante);
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            color: var(--noir);
+            border-color: var(--accent-or);
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--noir);
+            border: 2px solid var(--noir);
+        }
+
+        .btn-secondary:hover {
+            background: var(--noir);
+            color: var(--blanc-casse);
+        }
+
+        /* Hero Image */
+        .hero-visual {
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-elegante) 1s forwards;
+        }
+
+        .photo-cadre {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border: 1px solid rgba(13, 13, 13, 0.1);
+            box-shadow: 
+                0 30px 60px rgba(13, 13, 13, 0.12),
+                0 10px 20px rgba(13, 13, 13, 0.08);
+        }
+
+        .photo-cadre::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .photo-cadre img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.05);
+            transition: all 0.8s var(--transition-elegante);
+        }
+
+        .photo-cadre:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(1.1);
+        }
+
+        .badge-flottant {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: var(--blanc-casse);
+            padding: 1.8rem 2.5rem;
+            box-shadow: 0 20px 50px rgba(13, 13, 13, 0.15);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            z-index: 2;
+        }
+
+        .badge-label {
+            font-family: var(--font-code);
+            font-size: 0.7rem;
+            color: var(--gris-moyen);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-value {
+            font-family: var(--font-titre);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-emeraude);
+        }
+
+        /* === SECTIONS BASE === */
+        section {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s var(--transition-elegante);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: var(--accent-or);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .section-titre {
+            font-family: var(--font-titre);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            max-width: 800px;
+        }
+
+        /* === À PROPOS === */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+        }
+
+        .about-content {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s var(--transition-elegante);
+        }
+
+        .about-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--gris-moyen);
+            margin-bottom: 2rem;
+        }
+
+        .about-content p:first-child {
+            font-size: 1.35rem;
+            color: var(--noir);
+            font-weight: 500;
+        }
+
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-top: 3rem;
+        }
+
+        .competence-card {
+            padding: 1.3rem 1.5rem;
+            background: white;
+            border: 1px solid rgba(13, 13, 13, 0.06);
+            transition: all 0.4s var(--transition-elegante);
+            position: relative;
+        }
+
+        .competence-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: var(--accent-or);
+            transition: width 0.4s var(--transition-elegante);
+        }
+
+        .competence-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(13, 13, 13, 0.08);
+        }
+
+        .competence-card:hover::before {
+            width: 3px;
+        }
+
+        .competence-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .competence-nom {
+            font-weight: 600;
+            color: var(--noir);
+            font-size: 1rem;
+        }
+
+        /* Technologies */
+        .tech-section {
+            margin-top: 4rem;
+        }
+
+        .tech-section h3 {
+            font-family: var(--font-titre);
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: var(--noir);
+        }
+
+        .tech-categorie {
+            margin-bottom: 2rem;
+        }
+
+        .tech-categorie strong {
+            font-weight: 600;
+            color: var(--noir);
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .tech-categorie p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* === EXPÉRIENCE === */
+        .timeline {
+            position: relative;
+            padding-left: 4rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--accent-or) 0%, rgba(13, 13, 13, 0.1) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4.5rem;
+            padding: 2.5rem;
+            background: white;
+            border: 1px solid rgba(13, 13, 13, 0.06);
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s var(--transition-elegante);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4.5rem;
+            top: 2.5rem;
+            width: 13px;
+            height: 13px;
+            background: var(--accent-or);
+            border: 3px solid var(--blanc-casse);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px white;
+        }
+
+        .timeline-item:hover {
+            box-shadow: 0 15px 40px rgba(13, 13, 13, 0.08);
+            transform: translateX(5px);
+        }
+
+        .timeline-date {
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            color: var(--accent-or);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-entreprise {
+            font-family: var(--font-titre);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--noir);
+        }
+
+        .timeline-poste {
+            font-size: 1.15rem;
+            color: var(--gris-moyen);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .timeline-description {
+            color: var(--gris-moyen);
+            line-height: 1.8;
+        }
+
+        .timeline-description ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .timeline-description li {
+            position: relative;
+            padding-left: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-description li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-or);
+            font-weight: 600;
+        }
+
+        /* === PROJETS === */
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .projet-card {
+            background: white;
+            border: 1px solid rgba(13, 13, 13, 0.06);
+            overflow: hidden;
+            transition: all 0.5s var(--transition-elegante);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .projet-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .projet-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(13, 13, 13, 0.12);
+        }
+
+        .projet-image {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: var(--gris-charbon);
+        }
+
+        .projet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s var(--transition-elegante);
+        }
+
+        .projet-card:hover .projet-image img {
+            transform: scale(1.08);
+        }
+
+        .projet-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 13, 13, 0.85) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .projet-card:hover .projet-overlay {
+            opacity: 1;
+        }
+
+        .projet-lien {
+            color: var(--accent-or);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.05em;
+            transition: gap 0.3s ease;
+        }
+
+        .projet-lien:hover {
+            gap: 1rem;
+        }
+
+        .projet-contenu {
+            padding: 2.5rem;
+        }
+
+        .projet-titre {
+            font-family: var(--font-titre);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--noir);
+        }
+
+        .projet-description {
+            color: var(--gris-moyen);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .projet-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--blanc-casse);
+            border: 1px solid rgba(13, 13, 13, 0.08);
+            color: var(--gris-moyen);
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            border-color: var(--accent-or);
+            color: var(--accent-or);
+        }
+
+        /* === CONTACT === */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+        }
+
+        .contact-info {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s var(--transition-elegante);
+        }
+
+        .contact-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-intro {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--gris-moyen);
+            margin-bottom: 3.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            border: 1px solid rgba(13, 13, 13, 0.06);
+            transition: all 0.4s var(--transition-elegante);
+        }
+
+        .contact-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(13, 13, 13, 0.08);
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blanc-casse);
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .contact-texte {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--gris-moyen);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .contact-valeur {
+            font-size: 1.1rem;
+            color: var(--noir);
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-link {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid rgba(13, 13, 13, 0.06);
+            color: var(--noir);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s var(--transition-elegante);
+        }
+
+        .social-link:hover {
+            background: var(--accent-or);
+            color: var(--noir);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Formulaire */
+        .contact-formulaire {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s 0.2s var(--transition-elegante);
+        }
+
+        .contact-formulaire.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--noir);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: white;
+            border: 1px solid rgba(13, 13, 13, 0.12);
+            color: var(--noir);
+            font-family: var(--font-corps);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-or);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 160px;
+            line-height: 1.7;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--noir);
+            color: var(--blanc-casse);
+            padding: 5rem 4rem 3rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 5rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-marque {
+            font-family: var(--font-titre);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--blanc-casse);
+        }
+
+        .footer-description {
+            color: var(--gris-clair);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-titre {
+            font-family: var(--font-titre);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--blanc-casse);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gris-clair);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-or);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(245, 245, 240, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gris-clair);
+            font-size: 0.95rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 968px) {
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 7rem 2rem 3rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .hero-stats {
+                gap: 2.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+
+            .about-layout,
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .competences-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 2.5rem;
+            }
+
+            .timeline-item::before {
+                left: -3.2rem;
+            }
+
+            .projets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        /* Indicateur de scroll */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-or);
+            z-index: 10000;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Indicateur de progression -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="nav-container">
+            <a href="#accueil" class="logo">MAC</a>
+            <ul class="nav-menu">
+                <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+                <li><a href="#experience" data-i18n="nav.experience">Expérience</a></li>
+                <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+            <button class="lang-switch">FR / EN</button>
+            <button class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <span class="hero-label" data-i18n="hero.label">Développeur Full-Stack | Tunisie</span>
+                <h1><span data-i18n="hero.title.part1">Créer des solutions</span> <span class="accent" data-i18n="hero.title.part2">digitales</span> <span data-i18n="hero.title.part3">d'exception</span></h1>
+                <p class="hero-description" data-i18n="hero.description">
+                    Spécialisé dans la conception et le développement d'applications web modernes, 
+                    je transforme les idées complexes en expériences numériques élégantes et performantes.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2+</div>
+                        <div class="stat-label" data-i18n="hero.stats.years">Ans d'Expérience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label" data-i18n="hero.stats.projects">Projets Réalisés</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label" data-i18n="hero.stats.satisfaction">Satisfaction</div>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary" data-i18n="hero.cta.contact">Me Contacter</a>
+                    <a href="#projets" class="btn btn-secondary" data-i18n="hero.cta.projects">Mes Projets</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="photo-cadre">
+                    <img src="img-01.png" alt="Mohamed Amin Chemakh">
+                </div>
+                <div class="badge-flottant">
+                    <div class="badge-label" data-i18n="hero.badge.label">Disponible</div>
+                    <div class="badge-value" data-i18n="hero.badge.value">Pour Projets</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À Propos -->
+    <section id="apropos">
+        <div class="section-header">
+            <div class="section-label" data-i18n="about.label">Qui suis-je</div>
+            <h2 class="section-titre" data-i18n="about.title">Développeur passionné, résolveur de problèmes</h2>
+        </div>
+
+        <div class="about-layout">
+            <div class="about-content">
+                <p data-i18n="about.intro">
+                    Je suis un développeur Full-Stack passionné par la création de solutions web 
+                    innovantes qui résolvent des problèmes concrets.
+                </p>
+                <p data-i18n="about.p1">
+                    Mon parcours dans le développement web m'a doté d'une expertise technique diversifiée, 
+                    me permettant de construire tout, des sites vitrines aux applications web complexes. 
+                    Je m'épanouis dans les défis et j'aime transformer des concepts en produits numériques 
+                    fonctionnels et conviviaux.
+                </p>
+                <p data-i18n="about.p2">
+                    Je crois en l'écriture de code propre et maintenable, et je reste constamment à jour 
+                    avec les dernières tendances et meilleures pratiques de l'industrie.
+                </p>
+
+                <div class="competences-grid">
+                    <div class="competence-card">
+                        <span class="competence-icon">⚛️</span>
+                        <div class="competence-nom">React & Vue.js</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">🎨</span>
+                        <div class="competence-nom" data-i18n="skills.uiux">UI/UX Design</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">🔧</span>
+                        <div class="competence-nom">Node.js & Express</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">📱</span>
+                        <div class="competence-nom" data-i18n="skills.mobile">Développement Mobile</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">🗄️</span>
+                        <div class="competence-nom">MongoDB & SQL</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">🚀</span>
+                        <div class="competence-nom">Performance & SEO</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">📦</span>
+                        <div class="competence-nom" data-i18n="skills.api">Développement API</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">🎯</span>
+                        <div class="competence-nom">TypeScript</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">💎</span>
+                        <div class="competence-nom">Tailwind CSS</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">🐳</span>
+                        <div class="competence-nom">Docker & DevOps</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">☁️</span>
+                        <div class="competence-nom" data-i18n="skills.cloud">Services Cloud</div>
+                    </div>
+                    <div class="competence-card">
+                        <span class="competence-icon">📊</span>
+                        <div class="competence-nom" data-i18n="skills.dataviz">Visualisation de Données</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="tech-section">
+                    <h3 data-i18n="tech.title">Arsenal Technique</h3>
+                    
+                    <div class="tech-categorie">
+                        <strong>Frontend</strong>
+                        <p data-i18n="tech.frontend">React, Vue.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Sass/SCSS, Tailwind CSS, Design Responsive</p>
+                    </div>
+                    
+                    <div class="tech-categorie">
+                        <strong>Backend</strong>
+                        <p data-i18n="tech.backend">Node.js, Express, Python (Flask/Django), APIs RESTful, GraphQL</p>
+                    </div>
+                    
+                    <div class="tech-categorie">
+                        <strong data-i18n="tech.database.title">Base de Données</strong>
+                        <p data-i18n="tech.database.content">MongoDB, PostgreSQL, MySQL, Conception & Optimisation de BDD</p>
+                    </div>
+                    
+                    <div class="tech-categorie">
+                        <strong data-i18n="tech.devops.title">DevOps & Outils</strong>
+                        <p>Docker, Git, GitHub, AWS, Gulp, CI/CD, Linux</p>
+                    </div>
+                    
+                    <div class="tech-categorie">
+                        <strong>Design & UX</strong>
+                        <p data-i18n="tech.design">Figma, Adobe Suite, Design Responsive, Développement Mobile-First</p>
+                    </div>
+                    
+                    <div class="tech-categorie">
+                        <strong data-i18n="tech.specialties.title">Spécialités</strong>
+                        <p data-i18n="tech.specialties.content">Développement d'applications web modernes, Conception et intégration d'API, 
+                        Modélisation de bases de données, Optimisation des performances, Design d'expérience utilisateur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expérience -->
+    <section id="experience">
+        <div class="section-header">
+            <div class="section-label" data-i18n="experience.label">Parcours professionnel</div>
+            <h2 class="section-titre" data-i18n="experience.title">Expérience professionnelle</h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date" data-i18n="experience.job1.date">2023 - Présent</div>
+                <h3 class="timeline-entreprise" data-i18n="experience.job1.company">Développeur Freelance</h3>
+                <div class="timeline-poste" data-i18n="experience.job1.position">Développeur Full-Stack</div>
+                <div class="timeline-description" data-i18n="experience.job1.description">
+                    Travail sur divers projets de développement web, allant des plateformes e-commerce 
+                    aux solutions métiers personnalisées. Livraison de code de haute qualité et excellent 
+                    service client.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2022 - 2023</div>
+                <h3 class="timeline-entreprise" data-i18n="experience.job2.company">Startup Tech</h3>
+                <div class="timeline-poste" data-i18n="experience.job2.position">Développeur Junior</div>
+                <div class="timeline-description">
+                    <ul>
+                        <li data-i18n="experience.job2.task1">Développement et maintenance d'applications web avec des frameworks modernes</li>
+                        <li data-i18n="experience.job2.task2">Collaboration avec des équipes pluridisciplinaires pour livrer des fonctionnalités</li>
+                        <li data-i18n="experience.job2.task3">Participation aux revues de code et discussions techniques</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2021 - 2022</div>
+                <h3 class="timeline-entreprise" data-i18n="experience.job3.company">Agence Web</h3>
+                <div class="timeline-poste" data-i18n="experience.job3.position">Stage Développeur Web</div>
+                <div class="timeline-description">
+                    <ul>
+                        <li data-i18n="experience.job3.task1">Création de sites web responsives pour différents clients</li>
+                        <li data-i18n="experience.job3.task2">Apprentissage des meilleures pratiques et workflows de développement modernes</li>
+                        <li data-i18n="experience.job3.task3">Acquisition d'expérience avec diverses technologies et frameworks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+        <div class="section-header">
+            <div class="section-label" data-i18n="projects.label">Travaux sélectionnés</div>
+            <h2 class="section-titre" data-i18n="projects.title">Projets en vedette</h2>
+        </div>
+
+        <div class="projets-grid">
+            <!-- Projet 1 -->
+            <div class="projet-card">
+                <div class="projet-image">
+                    <img src="tileo.PNG" alt="Plateforme E-commerce Moderne">
+                    <div class="projet-overlay">
+                        <a href="https://en.tileo.ae/" target="_blank" class="projet-lien" data-i18n="projects.viewLive">
+                            Voir en ligne →
+                        </a>
+                    </div>
+                </div>
+                <div class="projet-contenu">
+                    <h3 class="projet-titre" data-i18n="projects.project1.title">Plateforme E-commerce Moderne</h3>
+                    <p class="projet-description" data-i18n="projects.project1.description">
+                        Solution e-commerce complète avec inscription utilisateur, catalogue produits, 
+                        panier d'achat et processus de paiement. Développée avec React frontend et Node.js backend.
+                    </p>
+                    <div class="projet-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">Responsive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 -->
+            <div class="projet-card">
+                <div class="projet-image">
+                    <img src="karmafitout.PNG" alt="Application de Gestion de Tâches">
+                    <div class="projet-overlay">
+                        <a href="https://karmafitout.ae/" target="_blank" class="projet-lien" data-i18n="projects.viewLive">
+                            Voir en ligne →
+                        </a>
+                    </div>
+                </div>
+                <div class="projet-contenu">
+                    <h3 class="projet-titre" data-i18n="projects.project2.title">Application de Gestion de Tâches</h3>
+                    <p class="projet-description" data-i18n="projects.project2.description">
+                        Outil de gestion de tâches collaboratif avec mises à jour en temps réel, 
+                        organisation de projets et fonctionnalités de collaboration d'équipe. 
+                        Construit avec Vue.js et Firebase.
+                    </p>
+                    <div class="projet-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag" data-i18n="tags.realtime">Temps réel</span>
+                        <span class="tag" data-i18n="tags.collaboration">Collaboration</span>
+                        <span class="tag">SPA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 -->
+            <div class="projet-card">
+                <div class="projet-image">
+                    <img src="LMW.PNG" alt="Site Portfolio Créatif">
+                    <div class="projet-overlay">
+                        <a href="https://lightmyweb.fr/" target="_blank" class="projet-lien" data-i18n="projects.viewLive">
+                            Voir en ligne →
+                        </a>
+                    </div>
+                </div>
+                <div class="projet-contenu">
+                    <h3 class="projet-titre" data-i18n="projects.project3.title">Site Portfolio Créatif</h3>
+                    <p class="projet-description" data-i18n="projects.project3.description">
+                        Site portfolio moderne présentant des travaux créatifs avec animations fluides 
+                        et éléments interactifs. Construit avec React et styled-components.
+                    </p>
+                    <div class="projet-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Animations</span>
+                        <span class="tag">Portfolio</span>
+                        <span class="tag" data-i18n="tags.modernDesign">Design Moderne</span>
+                        <span class="tag">Responsive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 4 -->
+            <div class="projet-card">
+                <div class="projet-image">
+                    <img src="bessimo.PNG" alt="Tableau de Bord Météo">
+                    <div class="projet-overlay">
+                        <a href="https://besimmo.be/" target="_blank" class="projet-lien" data-i18n="projects.viewLive">
+                            Voir en ligne →
+                        </a>
+                    </div>
+                </div>
+                <div class="projet-contenu">
+                    <h3 class="projet-titre" data-i18n="projects.project4.title">Tableau de Bord Météo</h3>
+                    <p class="projet-description" data-i18n="projects.project4.description">
+                        Application météo interactive avec données en temps réel, prévisions basées 
+                        sur la localisation et belles visualisations. Intégration avec plusieurs APIs météo.
+                    </p>
+                    <div class="projet-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag" data-i18n="tags.apiIntegration">Intégration API</span>
+                        <span class="tag">Visualisation</span>
+                        <span class="tag">Responsive</span>
+                        <span class="tag" data-i18n="tags.realtime">Temps réel</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 5 -->
+            <div class="projet-card">
+                <div class="projet-image">
+                    <img src="ai-dgf.PNG" alt="Système de Gestion de Contenu">
+                    <div class="projet-overlay">
+                        <a href="https://ai.dragonflygroup.fr" target="_blank" class="projet-lien" data-i18n="projects.viewLive">
+                            Voir en ligne →
+                        </a>
+                    </div>
+                </div>
+                <div class="projet-contenu">
+                    <h3 class="projet-titre" data-i18n="projects.project5.title">Système de Gestion de Contenu</h3>
+                    <p class="projet-description" data-i18n="projects.project5.description">
+                        Plateforme de blog complète avec authentification utilisateur, gestion de contenu 
+                        et tableau de bord administrateur. Construit avec Express.js et MongoDB.
+                    </p>
+                    <div class="projet-tags">
+                        <span class="tag">Express.js</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Authentification</span>
+                        <span class="tag">CMS</span>
+                        <span class="tag" data-i18n="tags.adminPanel">Admin Panel</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 6 -->
+            <div class="projet-card">
+                <div class="projet-image">
+                    <img src="roncey-pic.PNG" alt="Gestionnaire de Finances Personnelles">
+                    <div class="projet-overlay">
+                        <a href="https://laboratoires-roncey.com/fr/" target="_blank" class="projet-lien" data-i18n="projects.viewLive">
+                            Voir en ligne →
+                        </a>
+                    </div>
+                </div>
+                <div class="projet-contenu">
+                    <h3 class="projet-titre" data-i18n="projects.project6.title">Gestionnaire de Finances Personnelles</h3>
+                    <p class="projet-description" data-i18n="projects.project6.description">
+                        Application mobile-first pour suivre les dépenses, gérer les budgets et 
+                        visualiser les données financières. Construite avec React Native et Node.js.
+                    </p>
+                    <div class="projet-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag" data-i18n="tags.mobileApp">App Mobile</span>
+                        <span class="tag">Visualisation</span>
+                        <span class="tag">Finance</span>
+                        <span class="tag">Cross-platform</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-label" data-i18n="contact.label">Prenons contact</div>
+            <h2 class="section-titre" data-i18n="contact.title">Travaillons ensemble</h2>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-info">
+                <p class="contact-intro" data-i18n="contact.intro">
+                    Prêt à donner vie à vos idées ? Je suis basé en Tunisie et disponible pour 
+                    des projets freelance et des opportunités à temps plein. Discutons de la manière 
+                    dont nous pouvons créer quelque chose d'extraordinaire ensemble.
+                </p>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-texte">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-valeur">chemakhamin3@gmail.com</div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-texte">
+                        <div class="contact-label" data-i18n="contact.phone">Téléphone</div>
+                        <div class="contact-valeur">+216 54 490 188</div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-texte">
+                        <div class="contact-label" data-i18n="contact.location">Localisation</div>
+                        <div class="contact-valeur">Ariena, Tunisie</div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/mohamed-amin-chemakh/" target="_blank" class="social-link" title="LinkedIn">
+                        in
+                    </a>
+                    <a href="https://github.com/mohamedaminchemakh" target="_blank" class="social-link" title="GitHub">
+                        gh
+                    </a>
+                    <a href="mailto:chemakhamin3@gmail.com" class="social-link" title="Email">
+                        @
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-formulaire">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form.name">Votre Nom</label>
+                        <input type="text" name="nom" class="form-input" data-i18n-placeholder="form.namePlaceholder" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form.email">Adresse Email</label>
+                        <input type="email" name="email" class="form-input" data-i18n-placeholder="form.emailPlaceholder" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="form.subject">Sujet</label>
+                        <input type="text" name="sujet" class="form-input" data-i18n-placeholder="form.subjectPlaceholder" placeholder="Sujet du message" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" class="form-textarea" data-i18n-placeholder="form.messagePlaceholder" placeholder="Votre message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="form.submit">Envoyer le Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <div class="footer-marque">Mohamed Amin Chemakh</div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Développeur Full-Stack passionné par la création d'applications web modernes 
+                    et conviviales. Basé en Tunisie et prêt à relever de nouveaux défis.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/mohamed-amin-chemakh/" target="_blank" class="social-link">in</a>
+                    <a href="https://github.com/mohamedaminchemakh" target="_blank" class="social-link">gh</a>
+                    <a href="mailto:chemakhamin3@gmail.com" class="social-link">@</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre" data-i18n="footer.quickLinks">Liens Rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="#apropos" data-i18n="nav.about">À Propos</a></li>
+                    <li><a href="#experience" data-i18n="nav.experience">Expérience</a></li>
+                    <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-titre" data-i18n="footer.services">Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#projets" data-i18n="footer.webDev">Développement Web</a></li>
+                    <li><a href="#projets" data-i18n="footer.mobileApps">Applications Mobiles</a></li>
+                    <li><a href="#projets" data-i18n="footer.uiuxDesign">Design UI/UX</a></li>
+                    <li><a href="#projets" data-i18n="footer.apiDev">Développement API</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div data-i18n="footer.copyright">© 2025 Mohamed Amin Chemakh. Tous droits réservés.</div>
+            <div data-i18n="footer.tagline">Conçu & Développé avec passion</div>
+        </div>
+    </footer>
+
+    <script>
+        // Progression du scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            document.querySelector('.scroll-progress').style.transform = `scaleX(${scrollPercent})`;
+        });
+
+        // Intersection Observer pour les animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-header, .about-content, .timeline-item, .projet-card, .contact-info, .contact-formulaire').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Scroll fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Système de traduction amélioré avec data attributes
+        const translations = {
+            fr: {
+                'nav.about': 'À propos',
+                'nav.experience': 'Expérience',
+                'nav.projects': 'Projets',
+                'nav.contact': 'Contact',
+                'hero.label': 'Développeur Full-Stack | Tunisie',
+                'hero.title.part1': 'Créer des solutions',
+                'hero.title.part2': 'digitales',
+                'hero.title.part3': 'd\'exception',
+                'hero.description': 'Spécialisé dans la conception et le développement d\'applications web modernes, je transforme les idées complexes en expériences numériques élégantes et performantes.',
+                'hero.stats.years': 'Ans d\'Expérience',
+                'hero.stats.projects': 'Projets Réalisés',
+                'hero.stats.satisfaction': 'Satisfaction',
+                'hero.cta.contact': 'Me Contacter',
+                'hero.cta.projects': 'Mes Projets',
+                'hero.badge.label': 'Disponible',
+                'hero.badge.value': 'Pour Projets',
+                'about.label': 'Qui suis-je',
+                'about.title': 'Développeur passionné, résolveur de problèmes',
+                'about.intro': 'Je suis un développeur Full-Stack passionné par la création de solutions web innovantes qui résolvent des problèmes concrets.',
+                'about.p1': 'Mon parcours dans le développement web m\'a doté d\'une expertise technique diversifiée, me permettant de construire tout, des sites vitrines aux applications web complexes. Je m\'épanouis dans les défis et j\'aime transformer des concepts en produits numériques fonctionnels et conviviaux.',
+                'about.p2': 'Je crois en l\'écriture de code propre et maintenable, et je reste constamment à jour avec les dernières tendances et meilleures pratiques de l\'industrie.',
+                'skills.uiux': 'UI/UX Design',
+                'skills.mobile': 'Développement Mobile',
+                'skills.api': 'Développement API',
+                'skills.cloud': 'Services Cloud',
+                'skills.dataviz': 'Visualisation de Données',
+                'tech.title': 'Arsenal Technique',
+                'tech.frontend': 'React, Vue.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Sass/SCSS, Tailwind CSS, Design Responsive',
+                'tech.backend': 'Node.js, Express, Python (Flask/Django), APIs RESTful, GraphQL',
+                'tech.database.title': 'Base de Données',
+                'tech.database.content': 'MongoDB, PostgreSQL, MySQL, Conception & Optimisation de BDD',
+                'tech.devops.title': 'DevOps & Outils',
+                'tech.design': 'Figma, Adobe Suite, Design Responsive, Développement Mobile-First',
+                'tech.specialties.title': 'Spécialités',
+                'tech.specialties.content': 'Développement d\'applications web modernes, Conception et intégration d\'API, Modélisation de bases de données, Optimisation des performances, Design d\'expérience utilisateur',
+                'experience.label': 'Parcours professionnel',
+                'experience.title': 'Expérience professionnelle',
+                'experience.job1.date': '2023 - Présent',
+                'experience.job1.company': 'Développeur Freelance',
+                'experience.job1.position': 'Développeur Full-Stack',
+                'experience.job1.description': 'Travail sur divers projets de développement web, allant des plateformes e-commerce aux solutions métiers personnalisées. Livraison de code de haute qualité et excellent service client.',
+                'experience.job2.company': 'Startup Tech',
+                'experience.job2.position': 'Développeur Junior',
+                'experience.job2.task1': 'Développement et maintenance d\'applications web avec des frameworks modernes',
+                'experience.job2.task2': 'Collaboration avec des équipes pluridisciplinaires pour livrer des fonctionnalités',
+                'experience.job2.task3': 'Participation aux revues de code et discussions techniques',
+                'experience.job3.company': 'Agence Web',
+                'experience.job3.position': 'Stage Développeur Web',
+                'experience.job3.task1': 'Création de sites web responsives pour différents clients',
+                'experience.job3.task2': 'Apprentissage des meilleures pratiques et workflows de développement modernes',
+                'experience.job3.task3': 'Acquisition d\'expérience avec diverses technologies et frameworks',
+                'projects.label': 'Travaux sélectionnés',
+                'projects.title': 'Projets en vedette',
+                'projects.viewLive': 'Voir en ligne →',
+                'projects.project1.title': 'Plateforme E-commerce Moderne',
+                'projects.project1.description': 'Solution e-commerce complète avec inscription utilisateur, catalogue produits, panier d\'achat et processus de paiement. Développée avec React frontend et Node.js backend.',
+                'projects.project2.title': 'Application de Gestion de Tâches',
+                'projects.project2.description': 'Outil de gestion de tâches collaboratif avec mises à jour en temps réel, organisation de projets et fonctionnalités de collaboration d\'équipe. Construit avec Vue.js et Firebase.',
+                'projects.project3.title': 'Site Portfolio Créatif',
+                'projects.project3.description': 'Site portfolio moderne présentant des travaux créatifs avec animations fluides et éléments interactifs. Construit avec React et styled-components.',
+                'projects.project4.title': 'Tableau de Bord Météo',
+                'projects.project4.description': 'Application météo interactive avec données en temps réel, prévisions basées sur la localisation et belles visualisations. Intégration avec plusieurs APIs météo.',
+                'projects.project5.title': 'Système de Gestion de Contenu',
+                'projects.project5.description': 'Plateforme de blog complète avec authentification utilisateur, gestion de contenu et tableau de bord administrateur. Construit avec Express.js et MongoDB.',
+                'projects.project6.title': 'Gestionnaire de Finances Personnelles',
+                'projects.project6.description': 'Application mobile-first pour suivre les dépenses, gérer les budgets et visualiser les données financières. Construite avec React Native et Node.js.',
+                'tags.realtime': 'Temps réel',
+                'tags.collaboration': 'Collaboration',
+                'tags.modernDesign': 'Design Moderne',
+                'tags.apiIntegration': 'Intégration API',
+                'tags.adminPanel': 'Admin Panel',
+                'tags.mobileApp': 'App Mobile',
+                'contact.label': 'Prenons contact',
+                'contact.title': 'Travaillons ensemble',
+                'contact.intro': 'Prêt à donner vie à vos idées ? Je suis basé en Tunisie et disponible pour des projets freelance et des opportunités à temps plein. Discutons de la manière dont nous pouvons créer quelque chose d\'extraordinaire ensemble.',
+                'contact.phone': 'Téléphone',
+                'contact.location': 'Localisation',
+                'form.name': 'Votre Nom',
+                'form.namePlaceholder': 'Votre nom',
+                'form.email': 'Adresse Email',
+                'form.emailPlaceholder': 'votre@email.com',
+                'form.subject': 'Sujet',
+                'form.subjectPlaceholder': 'Sujet du message',
+                'form.messagePlaceholder': 'Votre message...',
+                'form.submit': 'Envoyer le Message',
+                'footer.description': 'Développeur Full-Stack passionné par la création d\'applications web modernes et conviviales. Basé en Tunisie et prêt à relever de nouveaux défis.',
+                'footer.quickLinks': 'Liens Rapides',
+                'footer.services': 'Services',
+                'footer.webDev': 'Développement Web',
+                'footer.mobileApps': 'Applications Mobiles',
+                'footer.uiuxDesign': 'Design UI/UX',
+                'footer.apiDev': 'Développement API',
+                'footer.copyright': '© 2025 Mohamed Amin Chemakh. Tous droits réservés.',
+                'footer.tagline': 'Conçu & Développé avec passion'
+            },
+            en: {
+                'nav.about': 'About',
+                'nav.experience': 'Experience',
+                'nav.projects': 'Projects',
+                'nav.contact': 'Contact',
+                'hero.label': 'Full-Stack Developer | Tunisia',
+                'hero.title.part1': 'Creating exceptional',
+                'hero.title.part2': 'digital',
+                'hero.title.part3': 'solutions',
+                'hero.description': 'Specialized in designing and developing modern web applications, I transform complex ideas into elegant and performant digital experiences.',
+                'hero.stats.years': 'Years of Experience',
+                'hero.stats.projects': 'Projects Completed',
+                'hero.stats.satisfaction': 'Satisfaction',
+                'hero.cta.contact': 'Contact Me',
+                'hero.cta.projects': 'My Projects',
+                'hero.badge.label': 'Available',
+                'hero.badge.value': 'For Projects',
+                'about.label': 'Who am I',
+                'about.title': 'Passionate developer, problem solver',
+                'about.intro': 'I am a Full-Stack developer passionate about creating innovative web solutions that solve real-world problems.',
+                'about.p1': 'My journey in web development has given me diverse technical expertise, allowing me to build everything from showcase websites to complex web applications. I thrive on challenges and love transforming concepts into functional and user-friendly digital products.',
+                'about.p2': 'I believe in writing clean and maintainable code, and I constantly stay up-to-date with the latest trends and best practices in the industry.',
+                'skills.uiux': 'UI/UX Design',
+                'skills.mobile': 'Mobile Development',
+                'skills.api': 'API Development',
+                'skills.cloud': 'Cloud Services',
+                'skills.dataviz': 'Data Visualization',
+                'tech.title': 'Technical Arsenal',
+                'tech.frontend': 'React, Vue.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Sass/SCSS, Tailwind CSS, Responsive Design',
+                'tech.backend': 'Node.js, Express, Python (Flask/Django), RESTful APIs, GraphQL',
+                'tech.database.title': 'Database',
+                'tech.database.content': 'MongoDB, PostgreSQL, MySQL, Database Design & Optimization',
+                'tech.devops.title': 'DevOps & Tools',
+                'tech.design': 'Figma, Adobe Suite, Responsive Design, Mobile-First Development',
+                'tech.specialties.title': 'Specialties',
+                'tech.specialties.content': 'Modern web application development, API design and integration, database modeling, performance optimization, user experience design',
+                'experience.label': 'Professional Journey',
+                'experience.title': 'Professional Experience',
+                'experience.job1.date': '2023 - Present',
+                'experience.job1.company': 'Freelance Developer',
+                'experience.job1.position': 'Full-Stack Developer',
+                'experience.job1.description': 'Working on various web development projects, from e-commerce platforms to custom business solutions. Delivering high-quality code and excellent customer service.',
+                'experience.job2.company': 'Tech Startup',
+                'experience.job2.position': 'Junior Developer',
+                'experience.job2.task1': 'Development and maintenance of web applications using modern frameworks',
+                'experience.job2.task2': 'Collaboration with multidisciplinary teams to deliver features',
+                'experience.job2.task3': 'Participation in code reviews and technical discussions',
+                'experience.job3.company': 'Web Agency',
+                'experience.job3.position': 'Web Developer Intern',
+                'experience.job3.task1': 'Creating responsive websites for various clients',
+                'experience.job3.task2': 'Learning best practices and modern development workflows',
+                'experience.job3.task3': 'Gaining experience with various technologies and frameworks',
+                'projects.label': 'Selected Works',
+                'projects.title': 'Featured Projects',
+                'projects.viewLive': 'View Live →',
+                'projects.project1.title': 'Modern E-commerce Platform',
+                'projects.project1.description': 'Complete e-commerce solution with user registration, product catalog, shopping cart, and payment process. Developed with React frontend and Node.js backend.',
+                'projects.project2.title': 'Task Management Application',
+                'projects.project2.description': 'Collaborative task management tool with real-time updates, project organization, and team collaboration features. Built with Vue.js and Firebase.',
+                'projects.project3.title': 'Creative Portfolio Site',
+                'projects.project3.description': 'Modern portfolio site showcasing creative work with smooth animations and interactive elements. Built with React and styled-components.',
+                'projects.project4.title': 'Weather Dashboard',
+                'projects.project4.description': 'Interactive weather application with real-time data, location-based forecasts, and beautiful visualizations. Integration with multiple weather APIs.',
+                'projects.project5.title': 'Content Management System',
+                'projects.project5.description': 'Complete blog platform with user authentication, content management, and admin dashboard. Built with Express.js and MongoDB.',
+                'projects.project6.title': 'Personal Finance Manager',
+                'projects.project6.description': 'Mobile-first application for tracking expenses, managing budgets, and visualizing financial data. Built with React Native and Node.js.',
+                'tags.realtime': 'Real-time',
+                'tags.collaboration': 'Collaboration',
+                'tags.modernDesign': 'Modern Design',
+                'tags.apiIntegration': 'API Integration',
+                'tags.adminPanel': 'Admin Panel',
+                'tags.mobileApp': 'Mobile App',
+                'contact.label': 'Let\'s Connect',
+                'contact.title': 'Let\'s Work Together',
+                'contact.intro': 'Ready to bring your ideas to life? I\'m based in Tunisia and available for freelance projects and full-time opportunities. Let\'s discuss how we can create something extraordinary together.',
+                'contact.phone': 'Phone',
+                'contact.location': 'Location',
+                'form.name': 'Your Name',
+                'form.namePlaceholder': 'Your name',
+                'form.email': 'Email Address',
+                'form.emailPlaceholder': 'your@email.com',
+                'form.subject': 'Subject',
+                'form.subjectPlaceholder': 'Message subject',
+                'form.messagePlaceholder': 'Your message...',
+                'form.submit': 'Send Message',
+                'footer.description': 'Full-Stack developer passionate about creating modern and user-friendly web applications. Based in Tunisia and ready to take on new challenges.',
+                'footer.quickLinks': 'Quick Links',
+                'footer.services': 'Services',
+                'footer.webDev': 'Web Development',
+                'footer.mobileApps': 'Mobile Applications',
+                'footer.uiuxDesign': 'UI/UX Design',
+                'footer.apiDev': 'API Development',
+                'footer.copyright': '© 2025 Mohamed Amin Chemakh. All rights reserved.',
+                'footer.tagline': 'Designed & Developed with passion'
+            }
+        };
+
+        // Fonction pour traduire le contenu
+        function translateContent(lang) {
+            // Traduire les éléments avec data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Traduire les placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    element.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+
+            // Mettre à jour la langue HTML
+            document.documentElement.lang = lang;
+        }
+
+        // Basculer la langue
+        const langButton = document.querySelector('.lang-switch');
+        let currentLang = 'fr';
+        
+        langButton.addEventListener('click', () => {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            langButton.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
+            translateContent(currentLang);
+        });
+
+        // Configuration EmailJS
+        (function() {
+            emailjs.init("BdCv2ogKQkEbkNube"); // Clé publique EmailJS
+        })();
+
+        // Gestion du formulaire de contact
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const formData = new FormData(this);
+            const data = {
+                from_name: formData.get('nom'),
+                from_email: formData.get('email'),
+                subject: formData.get('sujet'),
+                message: formData.get('message'),
+                to_name: "Mohamed Amin Chemakh"
+            };
+
+            // Envoyer l'email via EmailJS
+            emailjs.send('service_k9bxm7i', 'template_mku0ngj', data)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    alert('Message envoyé avec succès !');
+                    document.querySelector('form').reset();
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    alert('Erreur lors de l\'envoi du message. Veuillez réessayer.');
+                });
+        });
+    </script>
+</body>
+</html>
